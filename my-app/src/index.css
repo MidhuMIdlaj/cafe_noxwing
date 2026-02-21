@@ -1,0 +1,34 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Scroll behaviour ─────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+/* ── Custom scrollbar ─────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: #0A0A0A; }
+::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 2px; }
+
+/* ── Reveal on scroll (JS adds .visible) ─────────── */
+.reveal,
+.reveal-left,
+.reveal-right {
+  @apply opacity-0 transition-all duration-700;
+}
+.reveal      { transform: translateY(40px); }
+.reveal-left { transform: translateX(-40px); }
+.reveal-right{ transform: translateX(40px); }
+
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible {
+  @apply opacity-100;
+  transform: translate(0);
+}
+
+/* ── select option background ─────────────────────── */
+option { background: #1a1208; }
